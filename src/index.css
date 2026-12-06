@@ -114,14 +114,14 @@ button {
 .brand-lockup {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 7px;
   min-width: 0;
 }
 
 .brand-icon {
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
   object-fit: cover;
   border: 1px solid var(--border-strong);
   flex-shrink: 0;
@@ -129,30 +129,31 @@ button {
 
 .brand-title {
   margin: 0;
-  font-size: 15px;
+  font-size: 13.5px;
   font-weight: 800;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   white-space: nowrap;
 }
 
 .reg-tag {
   font-size: 10px;
   font-weight: 700;
-  padding: 2px 6px;
+  padding: 2px 5px;
   border-radius: 5px;
   background: var(--accent-cyan-soft);
   color: var(--accent-cyan);
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
 }
 
 .header-controls {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   flex-wrap: nowrap;
+  flex-shrink: 0;
 }
 
 /* Segmented Control */
@@ -166,7 +167,7 @@ button {
 }
 
 .segmented-btn {
-  padding: 5px 10px;
+  padding: 4px 8px;
   font-size: 12px;
   font-weight: 600;
   color: var(--text-secondary);

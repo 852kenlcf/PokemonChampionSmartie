@@ -66,7 +66,7 @@ export function SyncInfoView({ bundle, isRefreshing, onRefreshData }: SyncInfoVi
         <ol style={{ margin: 0, paddingLeft: 18, fontSize: 13, color: 'var(--text-secondary)', lineHeight: 1.7 }}>
           <li>使用 iPhone 上的 <b>Safari</b> 開啟你的 Netlify 網址。</li>
           <li>點擊底部工具列的 <b>「分享」按鈕（方框加向上箭頭）</b>。</li>
-          <li>往下滑選擇 <b>「加入主畫面」</b>，名稱保留「冠軍智算」後點擊「新增」。</li>
+          <li>往下滑選擇 <b>「加入主畫面」</b>，名稱保留「Pokemon Champion」後點擊「新增」。</li>
           <li>之後從主畫面開啟即享有全螢幕、適配動態島、支援離線快取與每日 04:30 自動同步最新環境的對戰體驗。</li>
         </ol>
       </div>

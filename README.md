@@ -1,4 +1,4 @@
-# 冠軍智算 — Pokémon Champions 對戰輔助器 (PokemonChampionSmartie)
+# Pokemon Champion — 對戰輔助器 (PokemonChampionSmartie)
 
 專為 **Pokémon Champions** 打造、針對 **iPhone 17 Pro** 單手操控最佳化的 PWA 對戰輔助工具，融合以下三個開源專案的核心優點：
 

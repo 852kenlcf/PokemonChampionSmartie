@@ -256,8 +256,8 @@ export default function App() {
   if (!bundle || !attacker || !defender) {
     return (
       <div className="app-shell" style={{ alignItems: 'center', justifyContent: 'center', gap: 12 }}>
-        <img src="/icons/icon-192.png" alt="冠軍智算" style={{ width: 64, height: 64, borderRadius: 16 }} />
-        <div style={{ fontSize: 15, fontWeight: 700 }}>正在載入 Pokémon Champions 最新環境資料...</div>
+        <img src="/icons/icon-192.png" alt="Pokemon Champion" style={{ width: 64, height: 64, borderRadius: 16 }} />
+        <div style={{ fontSize: 15, fontWeight: 700 }}>正在載入 Pokemon Champion 最新環境資料...</div>
         <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>Regulation Set M-D · 雙打 & 單打</div>
       </div>
     );
@@ -270,9 +270,9 @@ export default function App() {
         <div className="top-header-inner">
           <div className="header-row">
             <div className="brand-lockup">
-              <img src="/icons/icon-192.png" alt="冠軍智算" className="brand-icon" />
+              <img src="/icons/icon-192.png" alt="Pokemon Champion" className="brand-icon" />
               <h1 className="brand-title">
-                冠軍智算
+                Pokemon Champion
                 <span className="reg-tag">M-D</span>
               </h1>
             </div>

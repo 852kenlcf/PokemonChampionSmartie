@@ -1,7 +1,7 @@
 {
-  "name": "冠軍智算 — Pokémon Champions 對戰輔助",
-  "short_name": "冠軍智算",
-  "description": "專為 Pokémon Champions 打造的 iPhone 對戰輔助器：即時環境統計、Stat Points 傷害計算、多體威脅掃描與組隊 Coverage 分析。",
+  "name": "Pokemon Champion",
+  "short_name": "Pokemon Champion",
+  "description": "專為 Pokemon Champion 打造的 iPhone 對戰輔助器：即時環境統計、Stat Points 傷害計算、多體威脅掃描與組隊 Coverage 分析。",
   "start_url": "/",
   "display": "standalone",
   "orientation": "portrait",
