@@ -2,21 +2,22 @@
   "name": "Pokemon Champion",
   "short_name": "Pokemon Champion",
   "description": "專為 Pokemon Champion 打造的 iPhone 對戰輔助器：即時環境統計、Stat Points 傷害計算、多體威脅掃描與組隊 Coverage 分析。",
-  "start_url": "/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0b1018",
-  "theme_color": "#0b1018",
+  "background_color": "#0b0f16",
+  "theme_color": "#0b0f16",
   "lang": "zh-Hant",
   "icons": [
     {
-      "src": "/icons/icon-192.png",
+      "src": "./icons/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "/icons/icon-512.png",
+      "src": "./icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"

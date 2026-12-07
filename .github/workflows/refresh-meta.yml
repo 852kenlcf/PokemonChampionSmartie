@@ -1,6 +1,8 @@
-name: Refresh Champions Meta Data (04:30 UTC+8)
+name: Sync Champions Meta (04:30 UTC+8) & Deploy Pages
 
 on:
+  push:
+    branches: [main]
   schedule:
     # 20:30 UTC = 04:30 Asia/Taipei (UTC+8) every day
     - cron: '30 20 * * *'
@@ -8,9 +10,16 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
   refresh-meta:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -25,24 +34,53 @@ jobs:
         run: node scripts/fetch-meta-data.mjs
 
       - name: Commit updated snapshots if changed
-        id: git_commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public/data/meta-bundle.json public/data/zh-hant.json
           if git diff --staged --quiet; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No meta changes detected today."
           else
             DATE_TW=$(TZ='Asia/Taipei' date +'%Y-%m-%d %H:%M UTC+8')
             git commit -m "chore(data): daily Champions meta refresh (${DATE_TW})"
             git push
-            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Trigger optional Netlify Build Hook
-        if: steps.git_commit.outputs.changed == 'true' && secrets.NETLIFY_BUILD_HOOK != ''
+  deploy-pages:
+    needs: [refresh-meta]
+    if: always() && (needs.refresh-meta.result == 'success' || needs.refresh-meta.result == 'skipped')
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout latest main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build for GitHub Pages
         env:
-          NETLIFY_BUILD_HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
-        run: |
-          curl -X POST -d '{}' "$NETLIFY_BUILD_HOOK"
+          VITE_BASE_PATH: /PokemonChampionSmartie/
+        run: npm run build
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

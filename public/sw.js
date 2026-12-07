@@ -1,5 +1,5 @@
-const CACHE_NAME = 'smartie-v1';
-const SHELL_ASSETS = ['/', '/index.html', '/manifest.webmanifest'];
+const CACHE_NAME = 'smartie-v2';
+const SHELL_ASSETS = ['./', './index.html', './manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -20,7 +20,7 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
   // Network-first for daily refreshed data snapshots so 04:30 updates appear immediately
-  if (url.pathname.startsWith('/data/')) {
+  if (url.pathname.includes('/data/')) {
     event.respondWith(
       fetch(event.request)
         .then((res) => {

@@ -64,22 +64,22 @@ export function SyncInfoView({ bundle, isRefreshing, onRefreshData }: SyncInfoVi
           <Smartphone size={16} color="var(--accent-cyan)" /> iPhone 17 Pro 安裝成原生感 App
         </h2>
         <ol style={{ margin: 0, paddingLeft: 18, fontSize: 13, color: 'var(--text-secondary)', lineHeight: 1.7 }}>
-          <li>使用 iPhone 上的 <b>Safari</b> 開啟你的 Netlify 網址。</li>
+          <li>使用 iPhone 上的 <b>Safari</b> 開啟本站網址。</li>
           <li>點擊底部工具列的 <b>「分享」按鈕（方框加向上箭頭）</b>。</li>
           <li>往下滑選擇 <b>「加入主畫面」</b>，名稱保留「Pokemon Champion」後點擊「新增」。</li>
           <li>之後從主畫面開啟即享有全螢幕、適配動態島、支援離線快取與每日 04:30 自動同步最新環境的對戰體驗。</li>
         </ol>
       </div>
 
-      {/* Netlify Free Deployment & Auto-Refresh Architecture */}
+      {/* GitHub Pages & Daily Auto-Refresh Architecture */}
       <div className="panel section-stack">
         <h2 className="panel-title">
-          <Cloud size={16} color="var(--accent-cyan)" /> Netlify 免費發布與每日自動更新設定
+          <Cloud size={16} color="var(--accent-cyan)" /> GitHub Pages 免費發布與每日自動更新機制
         </h2>
         <ol style={{ margin: 0, paddingLeft: 18, fontSize: 13, color: 'var(--text-secondary)', lineHeight: 1.7 }}>
-          <li>登入 <b>Netlify</b> → 點擊 <b>Add new site → Import an existing project → GitHub</b>，選擇 <code className="mono">852kenlcf/PokemonChampionSmartie</code>。</li>
-          <li>專案已內建 <code className="mono">netlify.toml</code>，Netlify 會自動帶入建置指令 <code className="mono">npm run build</code> 與發布目錄 <code className="mono">dist</code>，直接點擊 <b>Deploy site</b> 即可免費上線。</li>
-          <li>專案內的 <b>GitHub Actions</b>（<code className="mono">.github/workflows/refresh-meta.yml</code>）已設好每天台灣/香港時間 <b>04:30</b>（UTC 20:30）自動抓最新資料並提交回 GitHub，Netlify 偵測到新提交就會自動重新部署最新版！</li>
+          <li>排程直接內建在專案的 <b>GitHub Actions</b>（<code className="mono">.github/workflows/refresh-meta.yml</code>），每天台灣/香港時間 <b>04:30</b>（UTC 20:30）自動執行。</li>
+          <li>每次排程會先抓取最新的 Pokémon Champions 環境排行與配點快照，若有變動自動提交回 <code className="mono">main</code>，並緊接著重新建置發布到 <b>GitHub Pages</b>。</li>
+          <li>想手動立刻更新時，到 GitHub Repo 的 <b>Actions</b> 分頁點 <b>Run workflow</b> 即可。</li>
         </ol>
       </div>
     </div>

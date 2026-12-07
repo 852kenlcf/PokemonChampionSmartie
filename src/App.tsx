@@ -129,10 +129,11 @@ export default function App() {
     setIsRefreshing(true);
     setLoadError(null);
     try {
+      const base = import.meta.env.BASE_URL;
       const q = bustCache ? `?t=${Date.now()}` : '';
       const [metaRes, zhRes] = await Promise.all([
-        fetch(`/data/meta-bundle.json${q}`),
-        fetch(`/data/zh-hant.json${q}`),
+        fetch(`${base}data/meta-bundle.json${q}`),
+        fetch(`${base}data/zh-hant.json${q}`),
       ]);
       if (!metaRes.ok) throw new Error(`無法載入環境資料 (HTTP ${metaRes.status})`);
       const metaJson = (await metaRes.json()) as MetaBundle;
@@ -150,9 +151,10 @@ export default function App() {
     let cancelled = false;
     (async () => {
       try {
+        const base = import.meta.env.BASE_URL;
         const [metaRes, zhRes] = await Promise.all([
-          fetch('/data/meta-bundle.json'),
-          fetch('/data/zh-hant.json'),
+          fetch(`${base}data/meta-bundle.json`),
+          fetch(`${base}data/zh-hant.json`),
         ]);
         if (cancelled) return;
         if (!metaRes.ok) throw new Error(`無法載入環境資料 (HTTP ${metaRes.status})`);
@@ -256,7 +258,11 @@ export default function App() {
   if (!bundle || !attacker || !defender) {
     return (
       <div className="app-shell" style={{ alignItems: 'center', justifyContent: 'center', gap: 12 }}>
-        <img src="/icons/icon-192.png" alt="Pokemon Champion" style={{ width: 64, height: 64, borderRadius: 16 }} />
+        <img
+          src={`${import.meta.env.BASE_URL}icons/icon-192.png`}
+          alt="Pokemon Champion"
+          style={{ width: 64, height: 64, borderRadius: 16 }}
+        />
         <div style={{ fontSize: 15, fontWeight: 700 }}>正在載入 Pokemon Champion 最新環境資料...</div>
         <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>Regulation Set M-D · 雙打 & 單打</div>
       </div>
@@ -270,7 +276,11 @@ export default function App() {
         <div className="top-header-inner">
           <div className="header-row">
             <div className="brand-lockup">
-              <img src="/icons/icon-192.png" alt="Pokemon Champion" className="brand-icon" />
+              <img
+                src={`${import.meta.env.BASE_URL}icons/icon-192.png`}
+                alt="Pokemon Champion"
+                className="brand-icon"
+              />
               <h1 className="brand-title">
                 Pokemon Champion
                 <span className="reg-tag">M-D</span>
