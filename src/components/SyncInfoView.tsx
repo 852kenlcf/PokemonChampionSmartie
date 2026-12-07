@@ -1,4 +1,4 @@
-import { Clock, Cloud, Database, RefreshCw, Smartphone } from 'lucide-react';
+import { Clock, Database, RefreshCw, Smartphone } from 'lucide-react';
 import type { MetaBundle } from '../types/champions';
 
 interface SyncInfoViewProps {
@@ -10,11 +10,11 @@ interface SyncInfoViewProps {
 export function SyncInfoView({ bundle, isRefreshing, onRefreshData }: SyncInfoViewProps) {
   return (
     <div className="section-stack">
-      {/* Live Data Telemetry Card */}
+      {/* General Data Status Card */}
       <div className="panel section-stack">
         <div className="panel-header" style={{ marginBottom: 0 }}>
           <h2 className="panel-title">
-            <Database size={16} color="var(--accent-cyan)" /> 環境資料同步狀態
+            <Database size={16} color="var(--accent-cyan)" /> 環境資料狀態
           </h2>
           <button
             className="btn btn-primary btn-xs"
@@ -34,53 +34,61 @@ export function SyncInfoView({ bundle, isRefreshing, onRefreshData }: SyncInfoVi
             </div>
           </div>
           <div style={{ background: 'var(--bg-elevated)', padding: 10, borderRadius: 10 }}>
-            <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>收錄 Champions 寶可夢</div>
+            <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>收錄寶可夢</div>
             <div className="mono" style={{ fontSize: 14, fontWeight: 700, marginTop: 2 }}>
               {bundle.meta.pokemonCount} 隻（含 Mega）
             </div>
           </div>
           <div style={{ background: 'var(--bg-elevated)', padding: 10, borderRadius: 10 }}>
-            <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>最後更新時間 (UTC+8)</div>
+            <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>最後更新時間</div>
             <div className="mono" style={{ fontSize: 12, fontWeight: 700, marginTop: 2, color: 'var(--accent-cyan)' }}>
               {bundle.meta.fetchedAtTaipei}
             </div>
           </div>
           <div style={{ background: 'var(--bg-elevated)', padding: 10, borderRadius: 10 }}>
-            <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>自動更新排程</div>
+            <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>更新頻率</div>
             <div style={{ fontSize: 12, fontWeight: 700, marginTop: 2, display: 'flex', alignItems: 'center', gap: 4 }}>
-              <Clock size={12} color="var(--accent-green)" /> 每日 04:30 (UTC+8)
+              <Clock size={12} color="var(--accent-green)" /> 每日自動更新
             </div>
           </div>
         </div>
 
         <div style={{ fontSize: 12, color: 'var(--text-secondary)', lineHeight: 1.55 }}>
-          資料參考自 <b>{bundle.meta.source}</b>（涵蓋賽季：{bundle.meta.seasons.join(' / ')}，雙打 & 單打同步收錄）與 <b>PokeAPI</b> 官方繁體中文字典；計算核心採用 <b>@smogon/calc</b> 並針對 Pokémon Champions 的 <b>Stat Points (單項 32 / 總計 66 SP)</b> 與 Champions 原創 Mega 形態進行精準適配。
+          同步收錄雙打與單打賽季環境資料，完整支援 Pokémon Champions 的 <b>Stat Points（單項上限 32 / 總上限 66 SP）</b> 與 Mega 形態傷害計算。
         </div>
       </div>
 
-      {/* iPhone 17 Pro PWA Install Guide */}
+      {/* Universal Mobile PWA Install Guide (iOS & Android) */}
       <div className="panel section-stack">
         <h2 className="panel-title">
-          <Smartphone size={16} color="var(--accent-cyan)" /> iPhone 17 Pro 安裝成原生感 App
+          <Smartphone size={16} color="var(--accent-cyan)" /> 加入手機主畫面（支援 iOS & Android）
         </h2>
-        <ol style={{ margin: 0, paddingLeft: 18, fontSize: 13, color: 'var(--text-secondary)', lineHeight: 1.7 }}>
-          <li>使用 iPhone 上的 <b>Safari</b> 開啟本站網址。</li>
-          <li>點擊底部工具列的 <b>「分享」按鈕（方框加向上箭頭）</b>。</li>
-          <li>往下滑選擇 <b>「加入主畫面」</b>，名稱保留「Pokemon Champion」後點擊「新增」。</li>
-          <li>之後從主畫面開啟即享有全螢幕、適配動態島、支援離線快取與每日 04:30 自動同步最新環境的對戰體驗。</li>
-        </ol>
-      </div>
 
-      {/* GitHub Pages & Daily Auto-Refresh Architecture */}
-      <div className="panel section-stack">
-        <h2 className="panel-title">
-          <Cloud size={16} color="var(--accent-cyan)" /> GitHub Pages 免費發布與每日自動更新機制
-        </h2>
-        <ol style={{ margin: 0, paddingLeft: 18, fontSize: 13, color: 'var(--text-secondary)', lineHeight: 1.7 }}>
-          <li>排程直接內建在專案的 <b>GitHub Actions</b>（<code className="mono">.github/workflows/refresh-meta.yml</code>），每天台灣/香港時間 <b>04:30</b>（UTC 20:30）自動執行。</li>
-          <li>每次排程會先抓取最新的 Pokémon Champions 環境排行與配點快照，若有變動自動提交回 <code className="mono">main</code>，並緊接著重新建置發布到 <b>GitHub Pages</b>。</li>
-          <li>想手動立刻更新時，到 GitHub Repo 的 <b>Actions</b> 分頁點 <b>Run workflow</b> 即可。</li>
-        </ol>
+        <div style={{ background: 'var(--bg-elevated)', padding: 12, borderRadius: 12 }}>
+          <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 6 }}>
+            iOS（iPhone / iPad · Safari）
+          </div>
+          <ol style={{ margin: 0, paddingLeft: 18, fontSize: 13, color: 'var(--text-secondary)', lineHeight: 1.65 }}>
+            <li>使用 <b>Safari</b> 開啟本網站。</li>
+            <li>點擊底部工具列的 <b>「分享」</b> 按鈕（方框加向上箭頭）。</li>
+            <li>選擇 <b>「加入主畫面」</b>，確認名稱後點擊 <b>「新增」</b>。</li>
+          </ol>
+        </div>
+
+        <div style={{ background: 'var(--bg-elevated)', padding: 12, borderRadius: 12 }}>
+          <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 6 }}>
+            Android（Chrome / Edge）
+          </div>
+          <ol style={{ margin: 0, paddingLeft: 18, fontSize: 13, color: 'var(--text-secondary)', lineHeight: 1.65 }}>
+            <li>使用 <b>Chrome</b> 開啟本網站。</li>
+            <li>點擊右上角 <b>「⋮」選單</b>。</li>
+            <li>選擇 <b>「安裝應用程式」</b> 或 <b>「加到主畫面」</b> 即可完成。</li>
+          </ol>
+        </div>
+
+        <div style={{ fontSize: 12, color: 'var(--text-muted)', lineHeight: 1.5 }}>
+          加入主畫面後即可如原生 App 般全螢幕開啟，並於每日自動取得最新賽季環境資料。
+        </div>
       </div>
     </div>
   );
